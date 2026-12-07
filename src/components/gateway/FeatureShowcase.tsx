@@ -268,18 +268,28 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
       {/* SECTION D — FINAL DUAL-WORLD CTA */}
       <section
         aria-labelledby="gw-final-cta-heading"
-        className="relative py-20 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden text-white"
+        className="relative pt-32 sm:pt-40 pb-20 sm:pb-24 px-6 sm:px-10 lg:px-14 overflow-hidden text-white"
         style={{
           background:
             'linear-gradient(125deg, #09080b 0%, #3a0d13 32%, #422c40 52%, #1e3a8a 78%, #0f172a 100%)',
         }}
       >
+        {/* Seamless atmospheric descent from #f4f7fb into the crimson-to-blue CTA canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-40"
+          style={{
+            background:
+              'linear-gradient(180deg, #f4f7fb 0%, rgba(226, 232, 240, 0.88) 28%, rgba(148, 163, 184, 0.48) 58%, rgba(66, 44, 64, 0.16) 82%, rgba(9, 8, 11, 0) 100%)',
+          }}
+        />
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-75"
           style={{
             background:
-              'radial-gradient(45% 75% at 18% 50%, rgba(179, 19, 43, 0.36), transparent 72%), radial-gradient(45% 75% at 82% 50%, rgba(59, 130, 246, 0.3), transparent 72%)',
+              'radial-gradient(45% 75% at 18% 58%, rgba(179, 19, 43, 0.36), transparent 72%), radial-gradient(45% 75% at 82% 58%, rgba(59, 130, 246, 0.3), transparent 72%)',
           }}
         />
 

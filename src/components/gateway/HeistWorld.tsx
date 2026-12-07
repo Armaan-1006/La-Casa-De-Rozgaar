@@ -94,7 +94,7 @@ export const HeistWorld: React.FC<HeistWorldProps> = ({
         {/* Supporting Copy (Stage 4 staggered) */}
         <p
           data-gw-support
-          className="mt-3 text-sm sm:text-[15px] text-[#f2e9dc]/72 leading-relaxed max-w-lg"
+          className="mt-3 text-sm sm:text-[15px] text-[#f2e9dc]/75 leading-relaxed max-w-lg"
         >
           Explore market intelligence, uncover hidden skill gaps, simulate your professional growth and plan your next move with La Casa De Rozgaar.
         </p>

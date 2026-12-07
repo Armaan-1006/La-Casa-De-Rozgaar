@@ -86,6 +86,15 @@ export const ColourFusionBackground: React.FC<ColourFusionBackgroundProps> = ({
             'linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 65%, transparent 100%)',
         }}
       />
+
+      {/* Seamless lower atmospheric descent into EcosystemSection (#0b0b10) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-40 lg:h-44"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(11, 11, 16, 0) 0%, rgba(16, 15, 24, 0.36) 44%, rgba(11, 11, 16, 0.82) 78%, #0b0b10 100%)',
+        }}
+      />
     </div>
   )
 }

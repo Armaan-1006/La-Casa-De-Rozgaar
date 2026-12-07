@@ -83,7 +83,7 @@ export const DualWorldHero: React.FC<DualWorldHeroProps> = ({
       </main>
 
       {/* Scroll cue into product explanation */}
-      <div className="relative z-20 pb-5 pt-2 flex justify-center">
+      <div className="relative z-20 pb-10 sm:pb-12 pt-3 flex justify-center">
         <button
           type="button"
           onClick={() => onSelectSection('gw-ecosystem')}

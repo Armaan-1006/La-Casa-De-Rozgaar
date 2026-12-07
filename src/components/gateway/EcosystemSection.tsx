@@ -34,15 +34,15 @@ export const EcosystemSection: React.FC = () => {
     <section
       id="gw-ecosystem"
       aria-labelledby="gw-ecosystem-heading"
-      className="relative py-20 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-14 bg-[#0b0b10] text-[#f2e9dc] overflow-hidden border-t border-white/10"
+      className="relative py-20 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-14 bg-[#0b0b10] text-[#f2e9dc] overflow-hidden"
     >
-      {/* Subtle dual-hue atmospheric background glow */}
+      {/* Subtle dual-hue atmospheric background glow (starts cleanly below top seam) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(48% 55% at 15% 45%, rgba(179, 19, 43, 0.14), transparent 72%), radial-gradient(48% 55% at 85% 45%, rgba(30, 58, 138, 0.18), transparent 72%)',
+            'radial-gradient(48% 52% at 15% 52%, rgba(179, 19, 43, 0.14), transparent 72%), radial-gradient(48% 52% at 85% 52%, rgba(30, 58, 138, 0.18), transparent 72%)',
         }}
       />
 
@@ -101,7 +101,7 @@ export const EcosystemSection: React.FC = () => {
               {CANDIDATE_JOURNEY.map((step, idx) => (
                 <li
                   key={step}
-                  className="flex items-start gap-3 text-sm text-[#f2e9dc]/88 group"
+                  className="flex items-start gap-3 text-sm text-[#f2e9dc]/90 group"
                 >
                   <span className="lcdr-gateway-mono text-[11px] font-semibold text-[#e12d48] bg-[#b3132b]/15 border border-[#b3132b]/30 rounded px-1.5 py-0.5 shrink-0 mt-0.5">
                     0{idx + 1}

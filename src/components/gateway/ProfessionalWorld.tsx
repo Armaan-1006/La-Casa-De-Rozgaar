@@ -88,7 +88,7 @@ export const ProfessionalWorld: React.FC<ProfessionalWorldProps> = ({
         {/* Primary Description (Stage 4) */}
         <p
           data-gw-desc
-          className="mt-5 text-base sm:text-lg font-medium text-[#0f172a]/92 leading-relaxed max-w-lg"
+          className="mt-5 text-base sm:text-lg font-medium text-[#1e3352] leading-relaxed max-w-lg"
         >
           Make smarter career and workforce decisions with intelligence built around real market data.
         </p>
@@ -96,7 +96,7 @@ export const ProfessionalWorld: React.FC<ProfessionalWorldProps> = ({
         {/* Supporting Copy (Stage 4 staggered) */}
         <p
           data-gw-support
-          className="mt-3 text-sm sm:text-[15px] text-[#334155] leading-relaxed max-w-lg"
+          className="mt-3 text-sm sm:text-[15px] text-[#334b69] leading-relaxed max-w-lg"
         >
           Discover opportunities, understand industry requirements, identify skill gaps and turn data into informed decisions.
         </p>
@@ -121,7 +121,7 @@ export const ProfessionalWorld: React.FC<ProfessionalWorldProps> = ({
             <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#1e3a8a]">
               CAPABILITY INTELLIGENCE MATRIX
             </span>
-            <span className="lcdr-gateway-mono text-[9px] tracking-wider uppercase text-slate-500">
+            <span className="lcdr-gateway-mono text-[9px] tracking-wider uppercase text-[#475569]">
               ILLUSTRATIVE PREVIEW
             </span>
           </div>
@@ -176,9 +176,9 @@ export const ProfessionalWorld: React.FC<ProfessionalWorldProps> = ({
             {PROFESSIONAL_CAPABILITIES.map((cap) => (
               <div
                 key={cap}
-                className="flex items-center gap-1.5 text-[11px] font-medium text-slate-700"
+                className="flex items-center gap-1.5 text-[11px] font-medium text-[#243653]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1e3a8a]/75 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1e3a8a]/80 shrink-0" />
                 <span className="truncate">{cap}</span>
               </div>
             ))}
@@ -203,7 +203,7 @@ export const ProfessionalWorld: React.FC<ProfessionalWorldProps> = ({
           </button>
           <span
             data-gw-micro
-            className="text-xs font-medium text-slate-600 pl-1"
+            className="text-xs font-medium text-[#334b69] pl-1"
           >
             Enter the professional experience.
           </span>
