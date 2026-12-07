@@ -31,9 +31,11 @@ import { FloatingDossierField } from './components/FloatingDossierField'
 import { LoginPage } from './pages/LoginPage'
 import { SharedDossierPage } from './pages/SharedDossierPage'
 import { LandingExperience } from './components/landing/LandingExperience'
+import { GatewayLandingPage } from './components/gateway/GatewayLandingPage'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 
 export type PageType =
+  | 'gateway'
   | 'landing'
   | 'login'
   | 'war-room'
@@ -101,17 +103,21 @@ function AppContent() {
   const getInitialPage = (): PageType => {
     const rawHash = window.location.hash.replace('#/', '').replace('#', '')
     const pageKey = rawHash.split('?')[0].replace('shared/dossier', 'shared-dossier')
-    if (pageKey === '' || pageKey === 'landing' || pageKey === 'home') {
+    if (pageKey === '' || pageKey === 'gateway' || pageKey === 'home') {
+      return 'gateway'
+    }
+    if (pageKey === 'briefcase' || pageKey === 'landing') {
       return 'landing'
     }
     if (pageKey && isValidPage(pageKey)) {
       return pageKey as PageType
     }
-    return 'landing'
+    return 'gateway'
   }
 
   const isValidPage = (page: string): boolean => {
     const validPages: PageType[] = [
+      'gateway',
       'landing',
       'login',
       'war-room',
@@ -144,18 +150,31 @@ function AppContent() {
 
   // Auto-redirect if the current page is prohibited for the active user role
   useEffect(() => {
-    if (currentPage !== 'landing' && currentPage !== 'login' && !isPageAllowedForRole(currentPage, user?.role)) {
+    if (
+      currentPage !== 'gateway' &&
+      currentPage !== 'landing' &&
+      currentPage !== 'login' &&
+      !isPageAllowedForRole(currentPage, user?.role)
+    ) {
       setCurrentPage('war-room')
       window.location.hash = '#/war-room'
     }
   }, [currentPage, user?.role])
 
   const handleNavigation = (page: string) => {
-    if (page === '' || page === 'landing' || page === 'home') {
-      setCurrentPage('landing')
+    if (page === '' || page === 'gateway' || page === 'home') {
+      setCurrentPage('gateway')
       window.location.hash = '#/'
       setSidebarOpen(false)
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    if (page === 'briefcase' || page === 'landing') {
+      applyDomTheme(mode, false)
+      setCurrentPage('landing')
+      window.location.hash = '#/landing'
+      setSidebarOpen(false)
+      window.scrollTo({ top: 0, behavior: 'auto' })
       return
     }
     if (isValidPage(page)) {
@@ -182,7 +201,9 @@ function AppContent() {
     const handleHashChange = () => {
       const rawHash = window.location.hash.replace('#/', '').replace('#', '')
       const pageKey = rawHash.split('?')[0].replace('shared/dossier', 'shared-dossier')
-      if (pageKey === '' || pageKey === 'landing' || pageKey === 'home') {
+      if (pageKey === '' || pageKey === 'gateway' || pageKey === 'home') {
+        setCurrentPage('gateway')
+      } else if (pageKey === 'briefcase' || pageKey === 'landing') {
         setCurrentPage('landing')
       } else if (pageKey && isValidPage(pageKey)) {
         const targetPage = pageKey as PageType
@@ -260,6 +281,13 @@ function AppContent() {
         return <IntelligenceFeed onNavigate={handleNavigation} />
       case 'login':
         return <LoginPage onNavigate={handleNavigation} />
+      case 'gateway':
+        return (
+          <GatewayLandingPage
+            onEnterHeist={() => handleNavigation('landing')}
+            onEnterProfessional={() => handleNavigation('login')}
+          />
+        )
       case 'landing':
         return <LandingExperience loginUrl="#/login" onJoin={() => handleNavigation('login')} />
       case 'war-room':
@@ -268,7 +296,20 @@ function AppContent() {
     }
   }
 
-  // Full-screen presentation for 3D Cinematic Landing Experience (Root / Home Route)
+  // Full-screen presentation for Dual-World Gateway Landing Page (Root / Public Entry)
+  if (currentPage === 'gateway') {
+    return (
+      <div className="w-full relative">
+        <ThemeTransitionOverlay />
+        <GatewayLandingPage
+          onEnterHeist={() => handleNavigation('landing')}
+          onEnterProfessional={() => handleNavigation('login')}
+        />
+      </div>
+    )
+  }
+
+  // Full-screen presentation for 3D Cinematic Briefcase Landing Experience (#/landing or #/briefcase)
   if (currentPage === 'landing') {
     return (
       <div className="w-full relative bg-[#0d0b0b] text-white">
